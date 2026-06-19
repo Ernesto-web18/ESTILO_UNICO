@@ -1,0 +1,22 @@
+<?php
+
+include("conexion.php");
+
+$nombre = $_POST['nombre'];
+$apellido = $_POST['apellido'];
+$edad = $_POST['edad'];
+$direccion = $_POST['direccion'];
+$correo = $_POST['correo'];
+$contrasena = password_hash($_POST['contrasena'], PASSWORD_DEFAULT);
+
+$sql = "INSERT INTO usuarios (nombre, apellido, edad, direccion, correo, contrasena)
+VALUES ('$nombre', '$apellido', '$edad', '$direccion', '$correo', '$contrasena')";
+
+if($conn->query($sql) === TRUE){
+    header("Location: login.html");
+} else {
+    echo "Error: " . $conn->error;
+    
+}
+
+?>

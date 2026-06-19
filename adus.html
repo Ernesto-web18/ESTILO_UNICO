@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adm</title><br><br>
+    <center><h2>Administracion de Usuarios</h2></center><br><br><br>
+
+    
+</head>
+<body >
+ <hr></hr><br><br>
+
+<?php
+$conex = mysqli_connect("localhost", "root", "", "tienda");
+
+if (!$conex) {
+    echo "Error en la conexión.";
+    exit();
+}
+?>
+
+
+<center><h2>Insercion de registro</h2><form method="POST">
+        <h3>Insertar datos</h3>
+        <table border="2" align="center" style="background-color: lightskyblue;">
+            <tr><td>Nombre:</td><td><input type="text" name="mod_nombre" value=""></td></tr>
+            <tr><td>Apellidos:</td><td><input type="text" name="mod_apellido" value=""></td></tr>
+            <tr><td>Edad:</td><td><input type="text" name="mod_edad" value=""></td></tr>
+            <tr><td>Direccion:</td><td><input type="text" name="mod_direc" value=""></td></tr>
+            <tr><td>Correo:</td><td><input type="text" name="mod_correo" value=""></td></tr>
+                    <tr><td>Contraseña:</td><td><input type="text" name="mod_contra" value=""></td></tr>
+
+        </table>
+        <br><input type="submit" name="guardari" value="Guardar Cambios">
+        </form>
+        
+        <?php
+   
+if (isset($_POST['guardari'])) {
+  
+    $nombre = $_POST['mod_nombre'];
+    $apellido = $_POST['mod_apellido'];
+    $edad = $_POST['mod_edad'];
+    $direccion = $_POST['mod_direc'];
+    $correo = $_POST['mod_correo'];
+     $contrasena = $_POST['mod_contra'];
+
+    $query = "INSERT INTO usuarios (nombre, apellido, edad, direccion, correo, contrasena) VALUES ('$nombre', '$apellido', '$edad', '$direccion', '$correo' , '$contrasena' )";
+    $result = mysqli_query($conex, $query);
+    if ($result) {
+        echo "<p>Registro insertado correctamente.</p>";
+    } else {
+        echo "<p>Error al insertar el registro.</p>";
+    }
+}
+?>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+                <br><br><br><br><br>
+
+<center>
+    <br><hr>
+
+<h2>Eliminación de registro</h2>
+<form method="POST">
+    <table border="2">
+        <tr>
+            <td>ID:</td>
+            <td><input type="text" name="id_eliminar" required></td>
+            <td><input type="submit" name="eliminar" value="Eliminar"></td>
+        </tr>
+    </table>
+</form>
+</center>
+
+<?php
+
+if (isset($_POST['eliminar'])) {
+    $id_eliminar = $_POST['id_eliminar'];
+    $query = "DELETE FROM   usuarios WHERE id = '$id_eliminar'";
+    $result = mysqli_query($conex, $query);
+    if ($result) {
+        echo "<p>Registro con ID $id_eliminar eliminado correctamente.</p>";
+    } else {
+        echo "<p>Error al eliminar el registro.</p>";
+    }
+}
+?>
+        
+        
+        
+        
+        <br><br><br><br><br>
+<h2>Modificación de registro</h2>
+<form method="POST">
+    <table border="2" >
+        <tr>
+            <td>ID:</td>
+            <td><input type="text" name="id_buscar" required></td>
+            <td><input type="submit" name="buscar" value="Buscar"></td>
+        </tr>
+    </table>
+</form>    
+</center>
+
+<?php
+
+if (isset($_POST['buscar'])) {
+    $id_buscar = $_POST['id_buscar'];
+    $query = "SELECT * FROM usuarios WHERE id = '$id_buscar'";
+    $result = mysqli_query($conex, $query);
+    if ($result && mysqli_num_rows($result) > 0) {
+        $row = mysqli_fetch_assoc($result);
+        ?>
+        <form method="POST">
+        <h3>Modificar datos</h3>
+        <table border="2" align="center" style="background-color: lightskyblue;">
+            <tr><td>ID:</td><td><input type="text" name="mod_id" value="<?php echo $row['id']; ?>" readonly></td></tr>
+            <tr><td>Nombre:</td><td><input type="text" name="mod_nombre" value="<?php echo $row['nombre']; ?>"></td></tr>
+            <tr><td>Apellidos:</td><td><input type="text" name="mod_apellido" value="<?php echo $row['apellido']; ?>"></td></tr>
+            <tr><td>Edad:</td><td><input type="text" name="mod_edad" value="<?php echo $row['edad']; ?>"></td></tr>
+            <tr><td>Direccion:</td><td><input type="text" name="mod_direc" value="<?php echo $row['direccion']; ?>"></td></tr>
+            <tr><td>Correo:</td><td><input type="text" name="mod_correo" value="<?php echo $row['correo']; ?>"></td></tr>
+                    <tr><td>Contraseña:</td><td><input type="text" name="mod_contra" value="<?php echo $row['contrasena']; ?>"></td></tr>
+
+        </table>
+        <br><input type="submit" name="guardar" value="Guardar Cambios">
+        </form>
+    <?php
+    } else {
+        echo "<p>No se encontró ningún registro con ese ID.</p>";
+    }
+}
+
+if (isset($_POST['guardar'])) {
+    $id = $_POST['mod_id'];
+    $nombre = $_POST['mod_nombre'];
+    $apellido = $_POST['mod_apellido'];
+    $edad = $_POST['mod_edad'];
+    $direccion = $_POST['mod_direc'];
+    $correo = $_POST['mod_correo'];
+     $contrasena = $_POST['mod_contra'];
+
+    $query = "UPDATE usuarios SET nombre='$nombre', apellido='$apellido', edad='$edad', direccion='$direccion', correo='$correo' , contrasena='$contrasena' WHERE id='$id'";
+    $result = mysqli_query($conex, $query);
+    if ($result) {
+        echo "<p>Registro modificado correctamente.</p>";
+    } else {
+        echo "<p>Error al modificar el registro.</p>";
+    }
+}
+?>
+
+
+
+<br><br>
+
+<center><h2>Lista de Usuarios</h2>
+<table border='1' align="center" style="background-color: lightskyblue;">
+<tr>
+<th>ID</th><th>Nombre</th><th>Apellidos</th><th>Edad</th><th>Direccion</th><th>Correo</th><th>Contraseña</th></tr>
+<?php
+$consulta = "SELECT * FROM usuarios";
+$resultado = mysqli_query($conex, $consulta);
+if ($resultado) {
+    while ($row = mysqli_fetch_array($resultado)) {
+        echo "<tr>
+            <td>{$row['id']}</td>
+            <td>{$row['nombre']}</td>
+            <td>{$row['apellido']}</td>
+            <td>{$row['edad']}</td>
+             <td>{$row['direccion']}</td>
+            <td>{$row['correo']}</td>
+            <td>{$row['contrasena']}</td>
+        </tr>";
+    }
+}
+?>
+</table><br><br><br></center>
+<div><center><button id="reg">Regresar</button></center></div>
+<script type="text/javascript">
+    document.getElementById("reg").addEventListener("click", function() {
+        location.href = 'ad.php';
+    });
+</script>
+
+<style>
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:40px;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f0f0f,#1a1a1a,#2a2a2a);
+    padding:20px;
+}
+h3{
+   text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:20px;
+}
+td{
+   text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:20px;
+}
+
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#5c67f2;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#4854ea;
+    transform:translateY(-2px);
+}
+
+
+</style>
+</body>
+</html>

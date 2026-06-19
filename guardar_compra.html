@@ -1,0 +1,36 @@
+<?php
+include 'conexion.php';
+
+// Crear la tabla si no existe
+$sql_create = "CREATE TABLE IF NOT EXISTS compras (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_producto VARCHAR(255) NOT NULL,
+    precio DECIMAL(10, 2) NOT NULL,
+    seccion VARCHAR(100) NOT NULL,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)";
+$conn->query($sql_create);
+
+// Recibir los datos de JSON
+$data = json_decode(file_get_contents('php://input'), true);
+
+if (!empty($data)) {
+    $stmt = $conn->prepare("INSERT INTO compras (nombre_producto, precio, seccion) VALUES (?, ?, ?)");
+    
+    foreach ($data as $item) {
+        $nombre = $item['nombre'];
+        $precio = $item['precio'];
+        $seccion = isset($item['seccion']) ? $item['seccion'] : 'Otros';
+        
+        $stmt->bind_param("sds", $nombre, $precio, $seccion);
+        $stmt->execute();
+    }
+    
+    $stmt->close();
+    echo json_encode(['status' => 'success', 'message' => 'Compra guardada exitosamente']);
+} else {
+    echo json_encode(['status' => 'error', 'message' => 'El carrito está vacío']);
+}
+
+$conn->close();
+?>

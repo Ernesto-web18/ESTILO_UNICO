@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html><br><br><br><br><br><br><br>
+<head><meta charset="UTF-8">
+    <meta charset="utf-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adm</title>
+
+   
+</head>
+    <br><br><br><body><br><br><center><h2>Bienvenido Administrador</h2></center><br><br><br>
+<div><center><button id="us">Productos</button>
+
+  
+<button id="pro">Usuarios</button></div><button id="sal">Salir</button></div>
+<script type="text/javascript">
+    document.getElementById("us").addEventListener("click", function() {
+        location.href = 'adpro.php';
+    });
+      document.getElementById("pro").addEventListener("click", function() {
+        location.href = 'adus.php';
+        
+    });
+     document.getElementById("sal").addEventListener("click", function() {
+        location.href = 'login.html';
+        
+    });
+</script></center>
+</body>
+<style>
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:40px;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f0f0f,#1a1a1a,#2a2a2a);
+    padding:20px;
+}
+
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#5c67f2;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#4854ea;
+    transform:translateY(-2px);
+}
+
+
+</style>
+</html>
+

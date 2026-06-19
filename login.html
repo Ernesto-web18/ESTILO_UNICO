@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar Sesión</title>
+
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f0f0f,#1a1a1a,#2a2a2a);
+}
+
+.caja{
+    width:380px;
+    background:rgba(20,20,20,.95);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,.7);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    text-align:center;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:10px;
+    letter-spacing:2px;
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    font-size:30px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#2b2b2b;
+    color:white;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#bdbdbd;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#5c67f2;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#4854ea;
+    transform:translateY(-2px);
+}
+
+.registro{
+    text-align:center;
+    margin-top:20px;
+}
+
+.registro a{
+    color:#7f8cff;
+    text-decoration:none;
+}
+
+.registro a:hover{
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="caja">
+
+<div class="logo">ESTILO UNICO</div>
+
+<h2>Iniciar Sesión</h2>
+
+<form action="login.php" method="POST">
+
+<input type="email" name="correo" placeholder=" " id="em"required>
+
+<input type="password" name="contrasena" placeholder=" " id="pss" required>
+
+<button type="submit">Entrar</button>
+
+</form>
+
+<div class="registro">
+    <a href="registro.html">¿No tienes cuenta? Regístrate</a>
+</div>
+
+
+  
+<button id="ad">Administrar</button></center></div>
+<script type="text/javascript">
+  document.getElementById('ad').addEventListener("click",function(){
+let x=prompt('Ingresar Clave de Acceso');
+if(x=='esqueleto'){ location.href='ad.php';}else{
+  alert('la clave ingresada es incorrecta');
+ }});
+
+
+</script>
+
+</div>
+
+</body>
+</html>
+

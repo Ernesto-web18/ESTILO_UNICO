@@ -1,0 +1,548 @@
+
+<?php
+include 'conexion.php';
+
+$sql = "SELECT * FROM productos";
+$resultado = $conn->query($sql);
+?>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantalones | Tu Marca</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+        
+        header {
+            background: #111;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            opacity: 0.9;
+        }
+        
+        nav a:hover, nav a.active {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .banner {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+        }
+        
+        .banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .filtros {
+            background: white;
+            padding: 1.5rem 5%;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .filtros button {
+            padding: 0.5rem 1rem;
+            border: 1px solid #111;
+            background: white;
+            cursor: pointer;
+            border-radius: 20px;
+        }
+        
+        .filtros button.active {
+            background: #111;
+            color: white;
+        }
+        
+        .productos {
+            padding: 2rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .card-info {
+            padding: 1rem;
+        }
+        
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .precio {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #111;
+            margin: 0.5rem 0;
+        }
+        
+        .tallas {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-comprar {
+            width: 100%;
+            padding: 0.7rem;
+            background: #111;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-comprar:hover {
+            background: #333;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #e8e8e8;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 600px) {
+            nav a { margin-left: 1rem; }
+            .banner h1 { font-size: 1.8rem; }
+        }
+        .btn-avanzar{
+    background:#111;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    margin:20px auto;
+    display:block;
+}
+
+#carrito-panel{
+    position:fixed;
+    top:90px;
+    right:20px;
+    width:300px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
+    z-index:1000;
+}
+
+#carrito-items{
+    max-height:300px;
+    overflow-y:auto;
+}
+
+.item-carrito{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    border-bottom:1px solid #ddd;
+    padding-bottom:5px;
+}
+
+.item-carrito button{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+#btn-comprar-final{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+@media(max-width:900px){
+    #carrito-panel{
+        position:relative;
+        width:90%;
+        right:auto;
+        top:auto;
+        margin:20px auto;
+    }
+}
+#sal{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+    </style>
+</head>
+<body>
+   <header>
+    <div class="logo">ESTILO UNICO</div><button  id="sal" >
+            Salir
+        </button><script type="text/javascript">
+    document.getElementById("sal").addEventListener("click", function() {
+        location.href = 'index.php';
+    });
+      
+</script>
+    <nav>
+         
+        <a href="playeras.php">Playeras</a>
+        <a href="pantalones.php" class="active">Pantalones</a>
+        <a href="chamarras.php">Sudaderas</a>
+        <a href="calzados.php">Calzado</a>
+    </nav>
+</header>
+    <!-- CARRITO -->
+<div id="carrito-panel">
+    <h2>🛒 Carrito</h2>
+
+    <div id="carrito-items">
+        <p>Tu carrito está vacío</p>
+    </div>
+
+    <div class="carrito-footer">
+        <h3>Total: $<span id="total">0</span> MXN</h3>
+        <button onclick="comprar()" id="btn-comprar-final">
+            Comprar
+        </button>
+    </div>
+</div>
+
+    <section class="banner">
+        <h1>calzado</h1>
+        <p>Para hombre y mujer | Nuevos diseños cada semana</p>
+    </section>
+
+    <div class="filtros">
+    <button class="active" onclick="filtrar('todos')">Todos</button>
+    <button onclick="filtrar('hombre')">Hombre</button>
+    <button onclick="filtrar('mujer')">Mujer</button>
+</div>
+
+   <section class="productos" id="lista-productos">
+
+    <!-- DESTACADOS -->
+
+    <div class="card" data-categoria="hombre" data-destacado="true">
+        <img src="z1.jpg.jpeg" alt="tenis">
+        <div class="card-info">
+            <span class="tag">Hombre</span>
+            <h3>tenis nike</h3>
+            <p class="tallas">Tallas: S, M, L, XL</p>
+            <p class="precio">$299 MXN</p>
+            <button class="btn-comprar" onclick="agregarCarrito('tenis nike')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+
+    <div class="card" data-categoria="mujer" data-destacado="true">
+        <img src="zm1.jpg.jpeg" alt="tenis">
+        <div class="card-info">
+            <span class="tag">Mujer</span>
+            <h3>tenis nike blancos</h3>
+            <p class="tallas">XS, S, M, L</p>
+            <p class="precio">$349 MXN</p>
+            <button class="btn-comprar" onclick="agregarCarrito('tenis nike blancos')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+
+    <div class="card" data-categoria="hombre" data-destacado="true">
+        <img src="z2.jpg.jpeg" alt="tenis">
+        <div class="card-info">
+            <span class="tag">Hombre</span>
+            <h3>tenis puma</h3>
+            <p class="tallas">M, L, XL</p>
+            <p class="precio">$399 MXN</p>
+            <button class="btn-comprar" onclick="agregarCarrito('tenis puma')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+
+    <div class="card" data-categoria="mujer" data-destacado="true">
+        <img src="zm2.jpg.jpeg" alt="tenis">
+        <div class="card-info">
+            <span class="tag">Mujer</span>
+            <h3>tenis adidas</h3>
+            <p class="tallas">XS, S, M, L, XL</p>
+            <p class="precio">$279 MXN</p>
+            <button class="btn-comprar" onclick="agregarCarrito('tenis adidas')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+
+    <!-- HOMBRE -->
+
+    <div class="card" data-categoria="hombre" style="display:none;">
+        <img src="z3.jpg.jpeg" alt="tenis nike blanco">
+        <div class="card-info">
+            <span class="tag">Hombre</span>
+            <h3>tenis nike blanco</h3>
+            <p class="tallas">S, M, L, XL</p>
+            <p class="precio">$399 MXN</p>
+            <button class="btn-comprar" onclick="agregarCarrito('tenis nike blanco')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+
+    <div class="card" data-categoria="hombre" style="display:none;">
+        <img src="z4.jpg.jpeg" alt="tenis">
+        <div class="card-info">
+            <span class="tag">Hombre</span>
+            <h3>convers negros</h3>
+            <p class="tallas">S, M, L, XL</p>
+            <p class="precio">$449 MXN</p>
+            <button class="btn-comprar" onclick="agregarCarrito('convers negros')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+
+    <!-- MUJER -->
+
+    <div class="card" data-categoria="mujer" style="display:none;">
+        <img src="zm3.jpg.jpeg" alt="tenis">
+        <div class="card-info">
+            <span class="tag">Mujer</span>
+            <h3>tenis diseño</h3>
+            <p class="tallas">XS, S, M, L</p>
+            <p class="precio">$399 MXN</p>
+            <button class="btn-comprar" onclick="agregarCarrito('tenis diseño')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+
+    <div class="card" data-categoria="mujer" style="display:none;">
+        <img src="zm4.jpg.jpeg" alt="tenis">
+        <div class="card-info">
+            <span class="tag">Mujer</span>
+            <h3>tenis nike pinkr</h3>
+            <p class="tallas">XS, S, M, L</p>
+            <p class="precio">$349 MXN</p>
+            <button class="btn-comprar" onclick="agregarCarrito('tenis nike pink')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+
+</section>
+
+
+    <footer>
+        <p>&copy; 2026 Tu Marca. Todos los derechos reservados.</p>
+        <p>Contacto: hola@tumarca.com</p>
+    </footer>
+
+    <script>
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    function filtrar(categoria, e) {
+        const cards = document.querySelectorAll('.card');
+        const botones = document.querySelectorAll('.filtros button');
+        botones.forEach(btn => btn.classList.remove('active'));
+        if (e && e.target) {
+            e.target.classList.add('active');
+        } else if (window.event && window.event.target) {
+            window.event.target.classList.add('active');
+        }
+
+        cards.forEach(card => {
+            if (categoria === 'todos') {
+                card.style.display = card.dataset.destacado === 'true' ? 'block' : 'none';
+            } else {
+                card.style.display = card.dataset.categoria === categoria ? 'block' : 'none';
+            }
+        });
+    }
+
+    function obtenerSeccionActual() {
+        let path = window.location.pathname.toLowerCase();
+        if (path.includes('playera')) return 'Playeras';
+        if (path.includes('pantalon')) return 'Pantalones';
+        if (path.includes('chamarra')) return 'Chamarras / Sudaderas';
+        if (path.includes('calzado')) return 'Calzado';
+        return 'Otros';
+    }
+
+    function agregarCarrito(nombre, precioArg, categoriaArg) {
+        let precio = precioArg;
+        if (!precio) {
+            let btn = window.event ? window.event.target : null;
+            if (btn && btn.closest && btn.closest('.card')) {
+                let card = btn.closest('.card');
+                let txt = card.querySelector('.precio').textContent;
+                precio = parseInt(txt.replace(/[^0-9]/g, ''));
+            } else {
+                document.querySelectorAll('.card').forEach(c => {
+                    if (c.innerHTML.includes(nombre)) {
+                        let txt = c.querySelector('.precio').textContent;
+                        precio = parseInt(txt.replace(/[^0-9]/g, ''));
+                    }
+                });
+            }
+        }
+        
+        let seccion = obtenerSeccionActual();
+        carrito.push({ nombre: nombre, precio: precio, seccion: seccion });
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        actualizarCarrito();
+        alert(nombre + " agregado al carrito");
+    }
+
+    function actualizarCarrito() {
+        const contenedor = document.getElementById("carrito-items");
+        let total = 0;
+        
+        if (carrito.length === 0) {
+            contenedor.innerHTML = "<p>Tu carrito está vacío</p>";
+            document.getElementById("total").textContent = "0";
+            return;
+        }
+        
+        contenedor.innerHTML = "";
+        
+        // Agrupar por sección
+        let agrupado = {};
+        carrito.forEach((producto, index) => {
+            total += producto.precio;
+            let sec = producto.seccion || 'Otros';
+            if (!agrupado[sec]) agrupado[sec] = [];
+            agrupado[sec].push({ ...producto, index: index });
+        });
+
+        for (let sec in agrupado) {
+            contenedor.innerHTML += `<h4 style="margin: 10px 0 5px; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 3px; font-size: 0.9rem;">${sec}</h4>`;
+            agrupado[sec].forEach(producto => {
+                contenedor.innerHTML += `
+                    <div class="item-carrito">
+                        <span>${producto.nombre}<br>$${producto.precio}</span>
+                        <button onclick="eliminarProducto(${producto.index})">X</button>
+                    </div>
+                `;
+            });
+        }
+        
+        document.getElementById("total").textContent = total;
+    }
+
+    function eliminarProducto(index) {
+        carrito.splice(index, 1);
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        actualizarCarrito();
+    }
+
+    function comprar() {
+        if (carrito.length === 0) {
+            alert("Tu carrito está vacío");
+            return;
+        }
+        
+        fetch('guardar_compra.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(carrito)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert("✅ ¡Compra exitosa! Tus productos se han registrado.");
+                carrito = [];
+                localStorage.removeItem("carrito");
+                actualizarCarrito();
+                window.location.href = "ver_compras.php";
+            } else {
+                alert("Hubo un problema: " + data.message);
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Error de conexión al procesar la compra.");
+        });
+    }
+
+    window.onload = function() {
+        actualizarCarrito();
+    };
+    </script>
+</body>
+</html>
